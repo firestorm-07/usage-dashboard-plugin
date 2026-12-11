@@ -1,0 +1,6 @@
+{
+  "name": "usage-dashboard",
+  "version": "0.1.0",
+  "description": "Usage dashboard: session/weekly utilization, token counts, cost tracking, live activity",
+  "types": "./types/index.d.ts"
+}
