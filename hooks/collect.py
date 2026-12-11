@@ -1,7 +1,7 @@
 """Lightweight collector for the Claude Code plugin.
 
 Reads ~/.claude data and the OAuth usage endpoint, outputs a single JSON
-object on stdout. No Qt, no GUI — just the data the pane needs.
+object on stdout. No Qt, no GUI, just the data the pane needs.
 """
 import glob
 import json
