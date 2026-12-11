@@ -53,8 +53,14 @@ function progressBar(pct: number, width = 10): string {
 
 function pctColor(pct: number): string {
   if (pct >= 90) return 'red'
-  if (pct >= 75) return 'yellow'
+  if (pct >= 50) return 'yellow'
   return 'green'
+}
+
+function warnLabel(pct: number): string {
+  if (pct >= 95) return ' ⚠ tokens nearly exhausted!'
+  if (pct >= 85) return ' ⚠ usage high'
+  return ''
 }
 
 export const register: Register = on => {
@@ -101,6 +107,8 @@ export const register: Register = on => {
         {d.isLive ? (
           <Text color="green">{'  ● '}{fmtTokens(d.liveTokensPerMin)}{' tok/min'}</Text>
         ) : null}
+        {warnLabel(d.sessionPct) ? <Text color="red" bold>{warnLabel(d.sessionPct)}</Text> : null}
+        {!warnLabel(d.sessionPct) && warnLabel(d.weeklyPct) ? <Text color="red" bold>{warnLabel(d.weeklyPct)}</Text> : null}
         {d.error ? <Text color="red">{'  ⚠ '}{d.error}</Text> : null}
       </Box>
     )

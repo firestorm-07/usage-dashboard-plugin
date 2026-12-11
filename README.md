@@ -9,14 +9,23 @@ A Claude Code plugin that shows your real-time usage stats directly in the termi
 ## What It Shows
 
 ### Band (always visible above the prompt)
-```
-Session: 30% ████░░░░░░ resets in 4h 37m   Weekly: 47% █████░░░░░ resets in 3d 14h  ● 1.5k tok/min
-```
+
+![Usage Band](screenshot.png)
 
 - **Session utilization** (5-hour window) with progress bar and reset timer
 - **Weekly utilization** (7-day window) with progress bar and reset timer
 - **Model-scoped caps** (e.g. Fable weekly limit), appears automatically when active
 - **Live activity badge** showing tokens/min while a session is actively writing
+
+### Color Thresholds
+
+| Usage | Color | Meaning |
+|-------|-------|---------|
+| 0 - 49% | Green | Normal |
+| 50 - 89% | Yellow | Moderate |
+| 85%+ | Yellow | "usage high" warning appears |
+| 90%+ | Red | High usage |
+| 95%+ | Red | "tokens nearly exhausted!" warning |
 
 ### Pane (`/usage-dash`)
 
