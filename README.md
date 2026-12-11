@@ -1,6 +1,6 @@
-# Usage Dashboard — Claude Code Plugin
+# Usage Dashboard - Claude Code Plugin
 
-A Claude Code plugin that shows your real-time usage stats directly in the terminal. Always-visible session and weekly utilization, token counts, cost tracking, and live activity — no browser needed.
+A Claude Code plugin that shows your real-time usage stats directly in the terminal. Always-visible session and weekly utilization, token counts, cost tracking, and live activity. No browser needed.
 
 ![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-blue)
 ![Python](https://img.shields.io/badge/python-3.10+-green)
@@ -15,8 +15,8 @@ Session: 30% ████░░░░░░ resets in 4h 37m   Weekly: 47% █�
 
 - **Session utilization** (5-hour window) with progress bar and reset timer
 - **Weekly utilization** (7-day window) with progress bar and reset timer
-- **Model-scoped caps** (e.g. Fable weekly limit) — appears automatically when active
-- **Live activity badge** — tokens/min while a session is actively writing
+- **Model-scoped caps** (e.g. Fable weekly limit), appears automatically when active
+- **Live activity badge** showing tokens/min while a session is actively writing
 
 ### Pane (`/usage-dash`)
 
@@ -52,12 +52,12 @@ For zsh users, replace `~/.bashrc` with `~/.zshrc`.
 ## Requirements
 
 - **Claude Code** CLI installed and authenticated
-- **Python 3.10+** (no pip dependencies — uses only the standard library)
+- **Python 3.10+** (no pip dependencies, uses only the standard library)
 
 ## How It Works
 
 - Reads local `~/.claude/` conversation JSONL files for token counts, message history, and active sessions
-- Calls Anthropic's `/api/oauth/usage` endpoint (the same lightweight status endpoint the Claude UI uses — **not a model call**, zero token cost)
+- Calls Anthropic's `/api/oauth/usage` endpoint (same lightweight status endpoint the Claude UI uses, **not a model call**, zero token cost)
 - API responses are cached locally for 60 seconds at `~/.cache/claude-usage/api-cache.json` to avoid rate limiting
 - UI refreshes every 30 seconds and after every turn completes
 
@@ -98,4 +98,4 @@ MIT
 
 ## Credits
 
-Inspired by [claude-usage-widget](https://github.com/bozdemir/claude-usage-widget) — a desktop OSD overlay for Claude usage tracking.
+Inspired by [claude-usage-widget](https://github.com/bozdemir/claude-usage-widget), a desktop OSD overlay for Claude usage tracking.
